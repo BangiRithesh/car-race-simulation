@@ -1,0 +1,34 @@
+name: ROS 2 Jazzy CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build_and_test:
+    runs-on: ubuntu-24.04
+    container:
+      image: ros:jazzy-ros-base
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          apt-get update
+          apt-get install -y python3-pytest python3-yaml ros-jazzy-xacro
+
+      - name: Build workspace with colcon
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          colcon build --symlink-install --packages-select race_interfaces race_nodes race_sim
+        shell: bash
+
+      - name: Run unit tests
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          source install/setup.bash
+          pytest src/race_nodes/test
+        shell: bash

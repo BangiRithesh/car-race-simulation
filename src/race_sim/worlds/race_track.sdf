@@ -1,0 +1,308 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <world name="race_track">
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+
+    <gui fullscreen="0">
+      <plugin filename="MinimalScene" name="3D View">
+        <gz-gui>
+          <title>3D View</title>
+          <property type="bool" key="showTitleBar">false</property>
+          <property type="string" key="state">docked</property>
+        </gz-gui>
+        <engine>ogre2</engine>
+        <scene>scene</scene>
+        <ambient_light>0.6 0.6 0.6</ambient_light>
+        <background_color>0.15 0.18 0.22</background_color>
+        <camera_pose>0 -25 20 0 0.67 1.5708</camera_pose>
+      </plugin>
+      <plugin filename="KeyPublisher" name="Key Publisher"/>
+      <plugin filename="EntityContextMenuPlugin" name="Entity context menu"/>
+      <plugin filename="GzSceneManager" name="Scene Manager"/>
+      <plugin filename="InteractiveViewControl" name="Interactive view control"/>
+      <plugin filename="CameraTracking" name="Camera Tracking"/>
+      <plugin filename="WorldControl" name="World control">
+        <gz-gui>
+          <property type="bool" key="showTitleBar">false</property>
+          <property type="string" key="state">floating</property>
+        </gz-gui>
+        <play_pause>true</play_pause>
+        <step>true</step>
+      </plugin>
+      <plugin filename="WorldStats" name="World stats">
+        <gz-gui>
+          <property type="bool" key="showTitleBar">false</property>
+          <property type="string" key="state">floating</property>
+        </gz-gui>
+        <sim_time>true</sim_time>
+        <real_time>true</real_time>
+        <real_time_factor>true</real_time_factor>
+      </plugin>
+    </gui>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 15 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <specular>0.3 0.3 0.3 1</specular>
+      <attenuation>
+        <range>1000</range>
+        <constant>0.9</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <direction>-0.3 0.2 -0.9</direction>
+    </light>
+
+    <!-- Ground and Track Surface -->
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="ground_collision">
+          <pose>0 0 -0.05 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>36 28 0.1</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="asphalt_visual">
+          <pose>0 0 -0.05 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>36 28 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.22 0.24 0.26 1</ambient>
+            <diffuse>0.22 0.24 0.26 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+        </visual>
+        <visual name="infield_visual">
+          <pose>0 0 0.002 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>12 5 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.28 0.45 0.28 1</ambient>
+            <diffuse>0.28 0.45 0.28 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Raised spectator stands around the outside of the race circuit. -->
+    <model name="stadium_stands">
+      <static>true</static>
+      <link name="stands_link">
+        <visual name="south_tier_1"><pose>0 -5.98 0.35 0 0 0</pose><geometry><box><size>21.5 0.68 0.7</size></box></geometry><material><ambient>0.32 0.34 0.38 1</ambient><diffuse>0.32 0.34 0.38 1</diffuse></material></visual>
+        <visual name="south_tier_2"><pose>0 -6.68 0.80 0 0 0</pose><geometry><box><size>21.5 0.68 0.7</size></box></geometry><material><ambient>0.42 0.44 0.48 1</ambient><diffuse>0.42 0.44 0.48 1</diffuse></material></visual>
+        <visual name="south_tier_3"><pose>0 -7.38 1.25 0 0 0</pose><geometry><box><size>21.5 0.68 0.7</size></box></geometry><material><ambient>0.32 0.34 0.38 1</ambient><diffuse>0.32 0.34 0.38 1</diffuse></material></visual>
+        <visual name="south_tier_4"><pose>0 -8.08 1.70 0 0 0</pose><geometry><box><size>21.5 0.68 0.7</size></box></geometry><material><ambient>0.42 0.44 0.48 1</ambient><diffuse>0.42 0.44 0.48 1</diffuse></material></visual>
+        <visual name="north_tier_1"><pose>0 5.98 0.35 0 0 0</pose><geometry><box><size>21.5 0.68 0.7</size></box></geometry><material><ambient>0.32 0.34 0.38 1</ambient><diffuse>0.32 0.34 0.38 1</diffuse></material></visual>
+        <visual name="north_tier_2"><pose>0 6.68 0.80 0 0 0</pose><geometry><box><size>21.5 0.68 0.7</size></box></geometry><material><ambient>0.42 0.44 0.48 1</ambient><diffuse>0.42 0.44 0.48 1</diffuse></material></visual>
+        <visual name="north_tier_3"><pose>0 7.38 1.25 0 0 0</pose><geometry><box><size>21.5 0.68 0.7</size></box></geometry><material><ambient>0.32 0.34 0.38 1</ambient><diffuse>0.32 0.34 0.38 1</diffuse></material></visual>
+        <visual name="north_tier_4"><pose>0 8.08 1.70 0 0 0</pose><geometry><box><size>21.5 0.68 0.7</size></box></geometry><material><ambient>0.42 0.44 0.48 1</ambient><diffuse>0.42 0.44 0.48 1</diffuse></material></visual>
+        <visual name="west_tier_1"><pose>-9.58 0 0.35 0 0 0</pose><geometry><box><size>0.68 11.5 0.7</size></box></geometry><material><ambient>0.32 0.34 0.38 1</ambient><diffuse>0.32 0.34 0.38 1</diffuse></material></visual>
+        <visual name="west_tier_2"><pose>-10.28 0 0.80 0 0 0</pose><geometry><box><size>0.68 11.5 0.7</size></box></geometry><material><ambient>0.42 0.44 0.48 1</ambient><diffuse>0.42 0.44 0.48 1</diffuse></material></visual>
+        <visual name="west_tier_3"><pose>-10.98 0 1.25 0 0 0</pose><geometry><box><size>0.68 11.5 0.7</size></box></geometry><material><ambient>0.32 0.34 0.38 1</ambient><diffuse>0.32 0.34 0.38 1</diffuse></material></visual>
+        <visual name="west_tier_4"><pose>-11.68 0 1.70 0 0 0</pose><geometry><box><size>0.68 11.5 0.7</size></box></geometry><material><ambient>0.42 0.44 0.48 1</ambient><diffuse>0.42 0.44 0.48 1</diffuse></material></visual>
+        <visual name="east_tier_1"><pose>9.58 0 0.35 0 0 0</pose><geometry><box><size>0.68 11.5 0.7</size></box></geometry><material><ambient>0.32 0.34 0.38 1</ambient><diffuse>0.32 0.34 0.38 1</diffuse></material></visual>
+        <visual name="east_tier_2"><pose>10.28 0 0.80 0 0 0</pose><geometry><box><size>0.68 11.5 0.7</size></box></geometry><material><ambient>0.42 0.44 0.48 1</ambient><diffuse>0.42 0.44 0.48 1</diffuse></material></visual>
+        <visual name="east_tier_3"><pose>10.98 0 1.25 0 0 0</pose><geometry><box><size>0.68 11.5 0.7</size></box></geometry><material><ambient>0.32 0.34 0.38 1</ambient><diffuse>0.32 0.34 0.38 1</diffuse></material></visual>
+        <visual name="east_tier_4"><pose>11.68 0 1.70 0 0 0</pose><geometry><box><size>0.68 11.5 0.7</size></box></geometry><material><ambient>0.42 0.44 0.48 1</ambient><diffuse>0.42 0.44 0.48 1</diffuse></material></visual>
+        <visual name="crowd_south_1"><pose>-7.2 -8.12 2.12 0 0 0</pose><geometry><sphere><radius>0.18</radius></sphere></geometry><material><ambient>0.85 0.12 0.08 1</ambient><diffuse>0.85 0.12 0.08 1</diffuse></material></visual>
+        <visual name="crowd_south_2"><pose>-5.4 -8.12 2.12 0 0 0</pose><geometry><sphere><radius>0.18</radius></sphere></geometry><material><ambient>0.12 0.28 0.85 1</ambient><diffuse>0.12 0.28 0.85 1</diffuse></material></visual>
+        <visual name="crowd_south_3"><pose>-3.6 -8.12 2.12 0 0 0</pose><geometry><sphere><radius>0.18</radius></sphere></geometry><material><ambient>0.95 0.75 0.08 1</ambient><diffuse>0.95 0.75 0.08 1</diffuse></material></visual>
+        <visual name="crowd_south_4"><pose>-1.8 -8.12 2.12 0 0 0</pose><geometry><sphere><radius>0.18</radius></sphere></geometry><material><ambient>0.12 0.65 0.35 1</ambient><diffuse>0.12 0.65 0.35 1</diffuse></material></visual>
+        <visual name="crowd_south_5"><pose>0 -8.12 2.12 0 0 0</pose><geometry><sphere><radius>0.18</radius></sphere></geometry><material><ambient>0.85 0.12 0.08 1</ambient><diffuse>0.85 0.12 0.08 1</diffuse></material></visual>
+        <visual name="crowd_south_6"><pose>1.8 -8.12 2.12 0 0 0</pose><geometry><sphere><radius>0.18</radius></sphere></geometry><material><ambient>0.12 0.28 0.85 1</ambient><diffuse>0.12 0.28 0.85 1</diffuse></material></visual>
+        <visual name="crowd_south_7"><pose>3.6 -8.12 2.12 0 0 0</pose><geometry><sphere><radius>0.18</radius></sphere></geometry><material><ambient>0.95 0.75 0.08 1</ambient><diffuse>0.95 0.75 0.08 1</diffuse></material></visual>
+        <visual name="crowd_south_8"><pose>5.4 -8.12 2.12 0 0 0</pose><geometry><sphere><radius>0.18</radius></sphere></geometry><material><ambient>0.12 0.65 0.35 1</ambient><diffuse>0.12 0.65 0.35 1</diffuse></material></visual>
+        <visual name="crowd_north_1"><pose>-5.4 8.12 2.12 0 0 0</pose><geometry><sphere><radius>0.18</radius></sphere></geometry><material><ambient>0.12 0.28 0.85 1</ambient><diffuse>0.12 0.28 0.85 1</diffuse></material></visual>
+        <visual name="crowd_north_2"><pose>-3.6 8.12 2.12 0 0 0</pose><geometry><sphere><radius>0.18</radius></sphere></geometry><material><ambient>0.95 0.75 0.08 1</ambient><diffuse>0.95 0.75 0.08 1</diffuse></material></visual>
+        <visual name="crowd_north_3"><pose>-1.8 8.12 2.12 0 0 0</pose><geometry><sphere><radius>0.18</radius></sphere></geometry><material><ambient>0.12 0.65 0.35 1</ambient><diffuse>0.12 0.65 0.35 1</diffuse></material></visual>
+        <visual name="crowd_north_4"><pose>0 8.12 2.12 0 0 0</pose><geometry><sphere><radius>0.18</radius></sphere></geometry><material><ambient>0.85 0.12 0.08 1</ambient><diffuse>0.85 0.12 0.08 1</diffuse></material></visual>
+        <visual name="crowd_north_5"><pose>1.8 8.12 2.12 0 0 0</pose><geometry><sphere><radius>0.18</radius></sphere></geometry><material><ambient>0.12 0.28 0.85 1</ambient><diffuse>0.12 0.28 0.85 1</diffuse></material></visual>
+        <visual name="crowd_north_6"><pose>3.6 8.12 2.12 0 0 0</pose><geometry><sphere><radius>0.18</radius></sphere></geometry><material><ambient>0.95 0.75 0.08 1</ambient><diffuse>0.95 0.75 0.08 1</diffuse></material></visual>
+        <visual name="crowd_north_7"><pose>5.4 8.12 2.12 0 0 0</pose><geometry><sphere><radius>0.18</radius></sphere></geometry><material><ambient>0.12 0.65 0.35 1</ambient><diffuse>0.12 0.65 0.35 1</diffuse></material></visual>
+        <visual name="crowd_north_8"><pose>7.2 8.12 2.12 0 0 0</pose><geometry><sphere><radius>0.18</radius></sphere></geometry><material><ambient>0.85 0.12 0.08 1</ambient><diffuse>0.85 0.12 0.08 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- Track Walls (Static Boxes, 0.2m thick, 0.4m tall) -->
+    <model name="track_walls">
+      <static>true</static>
+      <link name="walls_link">
+        <!-- Outer South Wall: y = -5.5, x in [-9, 9] -->
+        <collision name="outer_south_col">
+          <pose>0 -5.5 0.2 0 0 0</pose>
+          <geometry><box><size>18.2 0.2 0.4</size></box></geometry>
+        </collision>
+        <visual name="outer_south_vis">
+          <pose>0 -5.5 0.2 0 0 0</pose>
+          <geometry><box><size>18.2 0.2 0.4</size></box></geometry>
+          <material><ambient>0.75 0.75 0.78 1</ambient><diffuse>0.75 0.75 0.78 1</diffuse></material>
+        </visual>
+
+        <!-- Outer North Wall: y = +5.5, x in [-9, 9] -->
+        <collision name="outer_north_col">
+          <pose>0 5.5 0.2 0 0 0</pose>
+          <geometry><box><size>18.2 0.2 0.4</size></box></geometry>
+        </collision>
+        <visual name="outer_north_vis">
+          <pose>0 5.5 0.2 0 0 0</pose>
+          <geometry><box><size>18.2 0.2 0.4</size></box></geometry>
+          <material><ambient>0.75 0.75 0.78 1</ambient><diffuse>0.75 0.75 0.78 1</diffuse></material>
+        </visual>
+
+        <!-- Outer West Wall: x = -9.0, y in [-5.5, 5.5] -->
+        <collision name="outer_west_col">
+          <pose>-9.0 0 0.2 0 0 0</pose>
+          <geometry><box><size>0.2 11.2 0.4</size></box></geometry>
+        </collision>
+        <visual name="outer_west_vis">
+          <pose>-9.0 0 0.2 0 0 0</pose>
+          <geometry><box><size>0.2 11.2 0.4</size></box></geometry>
+          <material><ambient>0.75 0.75 0.78 1</ambient><diffuse>0.75 0.75 0.78 1</diffuse></material>
+        </visual>
+
+        <!-- Outer East Wall: x = +9.0, y in [-5.5, 5.5] -->
+        <collision name="outer_east_col">
+          <pose>9.0 0 0.2 0 0 0</pose>
+          <geometry><box><size>0.2 11.2 0.4</size></box></geometry>
+        </collision>
+        <visual name="outer_east_vis">
+          <pose>9.0 0 0.2 0 0 0</pose>
+          <geometry><box><size>0.2 11.2 0.4</size></box></geometry>
+          <material><ambient>0.75 0.75 0.78 1</ambient><diffuse>0.75 0.75 0.78 1</diffuse></material>
+        </visual>
+
+        <!-- Inner South Wall: y = -2.5, x in [-6, 6] -->
+        <collision name="inner_south_col">
+          <pose>0 -2.5 0.2 0 0 0</pose>
+          <geometry><box><size>12.2 0.2 0.4</size></box></geometry>
+        </collision>
+        <visual name="inner_south_vis">
+          <pose>0 -2.5 0.2 0 0 0</pose>
+          <geometry><box><size>12.2 0.2 0.4</size></box></geometry>
+          <material><ambient>0.85 0.35 0.2 1</ambient><diffuse>0.85 0.35 0.2 1</diffuse></material>
+        </visual>
+
+        <!-- Inner North Wall: y = +2.5, x in [-6, 6] -->
+        <collision name="inner_north_col">
+          <pose>0 2.5 0.2 0 0 0</pose>
+          <geometry><box><size>12.2 0.2 0.4</size></box></geometry>
+        </collision>
+        <visual name="inner_north_vis">
+          <pose>0 2.5 0.2 0 0 0</pose>
+          <geometry><box><size>12.2 0.2 0.4</size></box></geometry>
+          <material><ambient>0.85 0.35 0.2 1</ambient><diffuse>0.85 0.35 0.2 1</diffuse></material>
+        </visual>
+
+        <!-- Inner West Wall: x = -6.0, y in [-2.5, 2.5] -->
+        <collision name="inner_west_col">
+          <pose>-6.0 0 0.2 0 0 0</pose>
+          <geometry><box><size>0.2 5.2 0.4</size></box></geometry>
+        </collision>
+        <visual name="inner_west_vis">
+          <pose>-6.0 0 0.2 0 0 0</pose>
+          <geometry><box><size>0.2 5.2 0.4</size></box></geometry>
+          <material><ambient>0.85 0.35 0.2 1</ambient><diffuse>0.85 0.35 0.2 1</diffuse></material>
+        </visual>
+
+        <!-- Inner East Wall: x = +6.0, y in [-2.5, 2.5] -->
+        <collision name="inner_east_col">
+          <pose>6.0 0 0.2 0 0 0</pose>
+          <geometry><box><size>0.2 5.2 0.4</size></box></geometry>
+        </collision>
+        <visual name="inner_east_vis">
+          <pose>6.0 0 0.2 0 0 0</pose>
+          <geometry><box><size>0.2 5.2 0.4</size></box></geometry>
+          <material><ambient>0.85 0.35 0.2 1</ambient><diffuse>0.85 0.35 0.2 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Floodlight towers at the stadium corners. -->
+    <model name="stadium_floodlight_towers">
+      <static>true</static>
+      <link name="tower_visuals">
+        <visual name="tower_nw"><pose>-13.2 9.4 4.5 0 0 0</pose><geometry><cylinder><radius>0.12</radius><length>9</length></cylinder></geometry><material><ambient>0.28 0.3 0.34 1</ambient><diffuse>0.28 0.3 0.34 1</diffuse></material></visual>
+        <visual name="tower_ne"><pose>13.2 9.4 4.5 0 0 0</pose><geometry><cylinder><radius>0.12</radius><length>9</length></cylinder></geometry><material><ambient>0.28 0.3 0.34 1</ambient><diffuse>0.28 0.3 0.34 1</diffuse></material></visual>
+        <visual name="tower_sw"><pose>-13.2 -9.4 4.5 0 0 0</pose><geometry><cylinder><radius>0.12</radius><length>9</length></cylinder></geometry><material><ambient>0.28 0.3 0.34 1</ambient><diffuse>0.28 0.3 0.34 1</diffuse></material></visual>
+        <visual name="tower_se"><pose>13.2 -9.4 4.5 0 0 0</pose><geometry><cylinder><radius>0.12</radius><length>9</length></cylinder></geometry><material><ambient>0.28 0.3 0.34 1</ambient><diffuse>0.28 0.3 0.34 1</diffuse></material></visual>
+        <visual name="lamp_nw"><pose>-13.2 9.4 9.1 0 0 0</pose><geometry><box><size>1.1 0.7 0.25</size></box></geometry><material><ambient>1 0.88 0.58 1</ambient><diffuse>1 0.88 0.58 1</diffuse><emissive>0.9 0.72 0.36 1</emissive></material></visual>
+        <visual name="lamp_ne"><pose>13.2 9.4 9.1 0 0 0</pose><geometry><box><size>1.1 0.7 0.25</size></box></geometry><material><ambient>1 0.88 0.58 1</ambient><diffuse>1 0.88 0.58 1</diffuse><emissive>0.9 0.72 0.36 1</emissive></material></visual>
+        <visual name="lamp_sw"><pose>-13.2 -9.4 9.1 0 0 0</pose><geometry><box><size>1.1 0.7 0.25</size></box></geometry><material><ambient>1 0.88 0.58 1</ambient><diffuse>1 0.88 0.58 1</diffuse><emissive>0.9 0.72 0.36 1</emissive></material></visual>
+        <visual name="lamp_se"><pose>13.2 -9.4 9.1 0 0 0</pose><geometry><box><size>1.1 0.7 0.25</size></box></geometry><material><ambient>1 0.88 0.58 1</ambient><diffuse>1 0.88 0.58 1</diffuse><emissive>0.9 0.72 0.36 1</emissive></material></visual>
+      </link>
+    </model>
+    <light type="point" name="stadium_light_nw">
+      <pose>-13.2 9.4 9.1 0 0 0</pose><cast_shadows>false</cast_shadows><diffuse>1 0.88 0.68 1</diffuse><specular>0.8 0.75 0.6 1</specular>
+      <attenuation><range>26</range><constant>0.4</constant><linear>0.02</linear><quadratic>0.002</quadratic></attenuation>
+    </light>
+    <light type="point" name="stadium_light_ne">
+      <pose>13.2 9.4 9.1 0 0 0</pose><cast_shadows>false</cast_shadows><diffuse>1 0.88 0.68 1</diffuse><specular>0.8 0.75 0.6 1</specular>
+      <attenuation><range>26</range><constant>0.4</constant><linear>0.02</linear><quadratic>0.002</quadratic></attenuation>
+    </light>
+    <light type="point" name="stadium_light_sw">
+      <pose>-13.2 -9.4 9.1 0 0 0</pose><cast_shadows>false</cast_shadows><diffuse>1 0.88 0.68 1</diffuse><specular>0.8 0.75 0.6 1</specular>
+      <attenuation><range>26</range><constant>0.4</constant><linear>0.02</linear><quadratic>0.002</quadratic></attenuation>
+    </light>
+    <light type="point" name="stadium_light_se">
+      <pose>13.2 -9.4 9.1 0 0 0</pose><cast_shadows>false</cast_shadows><diffuse>1 0.88 0.68 1</diffuse><specular>0.8 0.75 0.6 1</specular>
+      <attenuation><range>26</range><constant>0.4</constant><linear>0.02</linear><quadratic>0.002</quadratic></attenuation>
+    </light>
+
+    <!-- Visual-only Checkpoint Gates & Start/Finish Line -->
+    <model name="checkpoint_gates">
+      <static>true</static>
+      <link name="gates_link">
+        <!-- CP0: Start/Finish Line (0, -5.5) to (0, -2.5) -->
+        <visual name="cp0_start_finish">
+          <pose>0 -4.0 0.003 0 0 0</pose>
+          <geometry><box><size>0.18 2.8 0.004</size></box></geometry>
+          <material><ambient>0.95 0.95 0.95 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material>
+        </visual>
+        <!-- CP1: East Gate (6, 0) to (9, 0) -->
+        <visual name="cp1_east">
+          <pose>7.5 0 0.003 0 0 0</pose>
+          <geometry><box><size>2.8 0.12 0.004</size></box></geometry>
+          <material><ambient>0.95 0.80 0.10 1</ambient><diffuse>0.95 0.80 0.10 1</diffuse></material>
+        </visual>
+        <!-- CP2: North Gate (0, 2.5) to (0, 5.5) -->
+        <visual name="cp2_north">
+          <pose>0 4.0 0.003 0 0 0</pose>
+          <geometry><box><size>0.12 2.8 0.004</size></box></geometry>
+          <material><ambient>0.15 0.85 0.90 1</ambient><diffuse>0.15 0.85 0.90 1</diffuse></material>
+        </visual>
+        <!-- CP3: West Gate (-9, 0) to (-6, 0) -->
+        <visual name="cp3_west">
+          <pose>-7.5 0 0.003 0 0 0</pose>
+          <geometry><box><size>2.8 0.12 0.004</size></box></geometry>
+          <material><ambient>0.90 0.30 0.90 1</ambient><diffuse>0.90 0.30 0.90 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>

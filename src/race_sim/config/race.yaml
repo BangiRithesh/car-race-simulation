@@ -1,0 +1,13 @@
+race:
+  total_laps: 1
+  auto_start_delay: 5.0
+  race_timeout: 180.0
+  player_max_speed: 2.5
+track:
+  half_x: 7.5
+  half_y: 4.0
+  waypoint_spacing: 0.5
+cars:
+  - {name: player, role: player, color: [0.9, 0.1, 0.1], spawn: [-2.5, -4.0, 0.0]}
+  - {name: ai1, role: ai, color: [0.1, 0.4, 0.9], spawn: [-2.5, -3.5, 0.0], min_speed: 1.4, max_speed: 3.4, lane_offset: 0.5, chamfer: 1.2}
+  - {name: ai2, role: ai, color: [0.1, 0.8, 0.3], spawn: [-2.5, -4.5, 0.0], min_speed: 1.4, max_speed: 3.4, lane_offset: -0.5, chamfer: 1.2}
