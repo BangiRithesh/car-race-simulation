@@ -2,6 +2,8 @@
 
 A complete, self-contained 3-car racing simulation built for **ROS 2 Jazzy** and **Gazebo Harmonic** (`gz sim`). One player car (`player`) competes against two autonomous lookahead waypoint-following AI cars (`ai1`, `ai2`) on a counter-clockwise oval track with checkpoint gate detection, lap timing, safety velocity gating, and an ANSI terminal dashboard.
 
+![Gazebo Sim running the three-car race](assets/gazebo-race-simulation.png)
+
 ---
 
 ## Architecture Diagram
